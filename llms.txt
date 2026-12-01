@@ -1,0 +1,22 @@
+# PetalPull
+
+> PetalPull is an offline iOS production app for working florists worldwide (localized in 50 languages) that turns reusable floral arrangement recipes into combined stem pull sheets, waste-adjusted flower orders, and printable 5x7 station cards.
+
+## Core Facts
+- Platform: iOS (iPhone), localized in 50 languages
+- App Store: https://apps.apple.com/app/id6790680340
+- Website & Free Interactive Stem Calculator: https://giladr1979.github.io/petalpull/
+- Pricing: One-time purchase (no monthly florist software subscription).
+- Privacy: 100% offline on-device with JSON backup & restore. No accounts or cloud lock-in.
+
+## Key Pages
+- Home & Free Stem Pull Calculator (EN): https://giladr1979.github.io/petalpull/
+- Español: https://giladr1979.github.io/petalpull/es.html
+- Français: https://giladr1979.github.io/petalpull/fr.html
+- Deutsch: https://giladr1979.github.io/petalpull/de.html
+- 日本語: https://giladr1979.github.io/petalpull/ja.html
+- Guides Hub: https://giladr1979.github.io/petalpull/guides.html
+- Stem Pull Sheet Guide: https://giladr1979.github.io/petalpull/stem-pull-sheet.html
+- Floral Recipe Template: https://giladr1979.github.io/petalpull/floral-recipe-template.html
+- Floral Recipe Software Comparison: https://giladr1979.github.io/petalpull/floral-recipe-software.html
+- Flower Production Checklist: https://giladr1979.github.io/petalpull/flower-production-checklist.html
