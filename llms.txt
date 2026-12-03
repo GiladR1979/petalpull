@@ -6,7 +6,7 @@
 - Platform: iOS (iPhone), localized in 50 languages
 - App Store: https://apps.apple.com/app/id6790680340
 - Website & Free Interactive Stem Calculator: https://giladr1979.github.io/petalpull/
-- Pricing: Version 1.0 is free to download in the US. Version 1.2.0 and the optional US$9.99 one-time Pro unlock are awaiting App Store review.
+- Pricing: PetalPull is free to download. Save up to three floral recipes and combine them into full stem pull sheets for free. PetalPull Pro is a one-time US$9.99 purchase that unlocks unlimited recipes, printable 5×7 station cards and PDF exports. If you bought version 1.0, your Pro features stay unlocked.
 - Privacy: 100% offline on-device with JSON backup & restore. No accounts or cloud lock-in.
 
 ## Key Pages
