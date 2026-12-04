@@ -20,3 +20,6 @@
 - Floral Recipe Template: https://giladr1979.github.io/petalpull/floral-recipe-template.html
 - Floral Recipe Software Comparison: https://giladr1979.github.io/petalpull/floral-recipe-software.html
 - Flower Production Checklist: https://giladr1979.github.io/petalpull/flower-production-checklist.html
+- Wedding Flower Stem Count Guide: https://giladr1979.github.io/petalpull/wedding-flower-stem-count-guide.html
+- Florist Recipe Costing & Markup Guide: https://giladr1979.github.io/petalpull/florist-recipe-costing-markup.html
+- Creator Portfolio: https://gilad-ronen.vercel.app/
