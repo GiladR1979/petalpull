@@ -215,3 +215,21 @@ button:disabled { opacity: .5; cursor: default; }
   #batch-planner { border: none; padding: 0; }
   #batch-results tr { break-inside: avoid; }
 }
+
+/* Keep amounts visible next to the flower on narrow screens. */
+#batch-results { scroll-margin-top: 1rem; }
+#batch-results td { overflow-wrap:anywhere; }
+#batch-results td:last-child { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; color:var(--forest); }
+.batch-output-actions { scroll-margin-top:1rem; }
+@media screen and (max-width:600px) {
+  #batch-planner { padding:1rem; }
+  #batch-results table { font-size:.89rem; line-height:1.35; table-layout:fixed; margin:.75rem 0; }
+  #batch-results th, #batch-results td { padding:.6rem .38rem; }
+  #batch-results th:first-child { width:41%; }
+  #batch-results th:last-child { text-align:right; width:27%; }
+  #batch-results tr > :nth-child(3) { display:none; }
+  #batch-results td:last-child::after { content:attr(data-unit); display:block; color:var(--muted); font-size:.8rem; font-weight:400; }
+  #batch-results th { overflow-wrap:anywhere; }
+  .batch-output-actions { gap:.6rem; }
+  .batch-output-actions .button { padding:.65rem .85rem; font-size:.9rem; }
+}

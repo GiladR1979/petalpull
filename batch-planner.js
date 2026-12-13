@@ -38,7 +38,10 @@
     ["Eucalyptus", "Silver dollar", 3, 12, 0], ["Rose", "White", 8, 5, 10],
     ["Carnation", "Blush", 3, 5, 10], ["Eucalyptus", "Silver dollar", 2, 5, 0]
   ];
+  const intro = document.getElementById("batch-intro");
+  const defaultText = intro.textContent;
   function loadExample() {
+    intro.textContent = defaultText;
     lines.replaceChildren(); serial = 0;
     examples.forEach(([name, color, quantity, arrangements, allowance]) =>
       addLine({ name, color, quantity, arrangements, allowance, unit: "stems" }));
@@ -61,6 +64,8 @@
         [group.name, group.color || "—", group.unit, group.quantity.toLocaleString()].forEach(value => {
           const cell = document.createElement("td"); cell.textContent = value; row.append(cell);
         });
+        row.lastElementChild.dataset.unit = group.unit;
+        row.lastElementChild.setAttribute("aria-label", group.quantity.toLocaleString() + " " + group.unit);
         body.append(row);
       }
       results.hidden = false; download.disabled = print.disabled = false;
@@ -79,5 +84,17 @@
     document.body.classList.add("print-batch"); window.print();
     document.body.classList.remove("print-batch");
   });
-  loadExample();
+  const preset = window.PetalPullWedding?.readPreset(location.hash);
+  if (preset) {
+    const {tables, bouquets} = preset;
+    intro.textContent = `Wedding example · ${tables} ${tables === 1 ? "centerpiece" : "centerpieces"} and ${bouquets} ${bouquets === 1 ? "bouquet" : "bouquets"}. Edit any line and recalculate below.`;
+    PetalPullWedding.lines(tables, bouquets).forEach((line, i) => {
+      const fieldset = addLine(line);
+      fieldset.querySelector("legend").textContent = (i < 4 ? "Centerpiece" : "Bouquet") + " · Line " + (i + 1);
+    });
+    form.requestSubmit();
+    document.querySelector(".batch-output-actions").scrollIntoView({block: "start"});
+  } else {
+    loadExample();
+  }
 })();

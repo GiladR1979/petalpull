@@ -1,0 +1,91 @@
+/* The homepage preview is fully usable with keyboard or touch. */
+.home { background: #fcf9f3; }
+.home .brand { display:flex; align-items:center; gap: .6rem; font-size:1.75rem; letter-spacing:-.05em; }
+.home .brand img { border-radius: 24%; }
+.home .site-header nav { gap: clamp(1rem, 2vw, 2rem); }
+.studio { display:grid; grid-template-columns: 1fr .96fr; gap: clamp(2rem,6vw,6.5rem); align-items:center; padding: clamp(2rem,4vw,4rem) 0 clamp(3rem,5vw,5.5rem); }
+.studio-copy { min-width:0; }
+.studio-copy .eyebrow { display:flex; align-items:center; gap:.85rem; margin:0 0 1rem; }
+.studio-copy .eyebrow::before { content:""; width:2.6rem; height:1px; background:currentColor; }
+.studio h1 { font-size:clamp(3.2rem,5.88vw,5.15rem); line-height:.98; color:var(--forest-dark); letter-spacing:-.055em; margin:0 0 1.4rem; }
+.studio h1 em { font-weight:400; }
+.studio .lead { max-width:41ch; font-size:clamp(1rem,1.45vw,1.18rem); line-height:1.55; margin:0; }
+.download { display:flex; align-items:center; flex-wrap:wrap; gap:.85rem 1.5rem; margin:1.8rem 0 .7rem; }
+.download .button { padding:.86rem 1.5rem; gap:1rem; font-size:1rem; }
+.download span, .run a span, .tiers a span { display:inline-block; font-size:1.2em; line-height:1; }
+.try-link, .tiers a, .run a { font-size:.96rem; font-weight:650; text-underline-offset:.25em; text-decoration-thickness:1px; }
+.included, .scan, .run-note { margin:0; color:var(--muted); font-size:.88rem; line-height:1.45; }
+.scan { margin-top:1.75rem; display:flex; align-items:center; gap:1rem; }
+.scan img { display:block; border-radius:.5rem; border:1px solid var(--border); }
+.scan strong { color:var(--forest-dark); font-size:1rem; }
+.run { overflow:hidden; background:var(--paper); border-radius:1.65rem; border:1px solid #deddd3; box-shadow:0 18px 48px -24px #16372b45; scroll-margin-top:1rem; }
+/* Frame the arrangement photo within the original PetalPull recipe screenshot. */
+.arrangement { aspect-ratio: 2.42; position:relative; overflow:hidden; background:#eae2d5; }
+.arrangement img { position:absolute; width:115%; max-width:none; height:100%; left:-7.5%; object-fit:cover; object-position:50% 28.4%; }
+.run-sheet { padding:1.25rem clamp(1.1rem,2.4vw,2.2rem) 1.55rem; font-variant-numeric:tabular-nums; }
+.run h2 { margin:0; color:var(--forest-dark); font-size:clamp(1.75rem,2.7vw,2.25rem); letter-spacing:-.04em; }
+.quantities { display:flex; flex-wrap:wrap; margin:1.1rem 0 .7rem; row-gap:.8rem; }
+.stepper { flex:1; display:grid; justify-items:center; align-content:center; font-size:.9rem; gap:.2rem; color:var(--muted); }
+.stepper + .stepper { border-left:1px solid var(--border); }
+.stepper div { display:flex; align-items:center; }
+.stepper strong { text-align:center; min-width:2.7rem; font-size:1.18rem; color:var(--forest-dark); }
+.stepper button { display:none; font:inherit; font-size:1.4rem; color:var(--forest); border-radius:50%; border:0; width:44px; height:44px; background:var(--sage); cursor:pointer; padding:0; touch-action:manipulation; }
+.interactive .stepper button { display:block; }
+.stepper button:hover:enabled { background:var(--forest); color:white; }
+.stepper button:disabled { cursor:default; opacity:.48; }
+.stepper button:focus-visible { outline:3px solid var(--terracotta); outline-offset:2px; }
+.pull { font-size:.96rem; line-height:1.35; margin:1rem 0 .7rem; }
+.pull div { display:flex; justify-content:space-between; gap:.6rem; padding:.35rem 0; border-top:1px solid #e4e4da; }
+.pull dd { font-weight:700; margin:0; color:var(--forest); }
+.run-note { font-size:.83rem; margin-bottom:.6rem; }
+.offers { border-top:1px solid var(--border); padding:clamp(2rem,4vw,3.75rem) 0; scroll-margin-top:1rem; }
+.offers h2 { color:var(--forest-dark); }
+.offers .eyebrow { margin:0 0 .6rem; }
+.tiers { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:1.75rem; }
+.tiers article { border-radius:1.3rem; padding:clamp(1.25rem,2.5vw,2.3rem); color:var(--forest-dark); background:var(--sage); display:flex; flex-direction:column; }
+.tiers article + article { background:var(--forest-dark); color:var(--paper); }
+.tiers article h3 { display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:center; justify-content:space-between; margin:0; font-size:1.4rem; color:inherit; }
+.tiers article h3 span { font-size:1rem; font-weight:600; }
+.tiers article p { margin:1rem 0 1.6rem; max-width:48ch; color:inherit; }
+.tiers a { color:inherit; margin-top:auto; align-self:flex-start; }
+.tiers a:hover { text-decoration-thickness:2px; }
+.tiers article + article a:focus-visible { outline-color:var(--paper); }
+.home .screenshot-grid { max-width:54rem; margin-inline:auto; }
+@media (max-width: 900px) {
+  .studio { gap:1.5rem; grid-template-columns: .92fr 1fr; }
+  .studio h1 { font-size:clamp(3.15rem,6vw,3.8rem); }
+  .scan { display:none; }
+}
+@media (max-width: 768px) {
+  html { scroll-padding-bottom:6rem; }
+  .home .site-header { align-items:center; gap:.4rem; min-height:4.2rem; padding-block:.5rem; }
+  .home .site-header nav { gap:1rem; }
+  .home .brand { font-size:1.5rem; gap:.4rem; }
+  .home .brand img { width:30px; height:30px; }
+  .studio { grid-template-columns:1fr; padding-block:2.25rem; gap:1.6rem; }
+  .studio-copy, .run { width:min(100%,33rem); margin-inline:auto; }
+  .studio h1 { font-size:clamp(2.48rem,11vw,4.35rem); line-height:1.02; margin-bottom:1rem; }
+  .studio .lead { font-size:1.05rem; }
+  .studio-copy .eyebrow { font-size:.7rem; margin-bottom:.8rem; }
+  .download { margin-top:1.25rem; gap:.75rem 1.1rem; }
+  .download .button { padding:.75rem 1rem; font-size:.95rem; gap:.5rem; }
+  .download .try-link { font-size:.88rem; }
+  .included { font-size:.84rem; }
+  .tiers { grid-template-columns:1fr; }
+}
+@media (max-width: 540px) {
+  .home .site-header nav a:nth-child(n+3) { display:none; }
+  .home .site-header nav a { font-size:.87rem; }
+  .home .mobile-cta-bar { border-top:1px solid var(--border); }
+  .home .screenshot-grid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1rem; padding:0 .25rem 1rem; }
+  .home .screenshot-grid figure { flex:0 0 77%; scroll-snap-align:start; }
+  .run-sheet { padding:1rem; }
+  .arrangement { aspect-ratio:2.1; }
+}
+@media (max-width: 360px) {
+  .home .site-header nav { gap:.65rem; }
+  .home .site-header, .home main { width:calc(100% - 1.5rem); }
+  .stepper strong { min-width:2.35rem; }
+  .run-sheet { padding:.9rem .75rem; }
+}
+@media print { .scan,.try-link,.stepper button,.download { display:none!important; } }
