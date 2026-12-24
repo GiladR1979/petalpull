@@ -43,4 +43,44 @@
   render();
   edit.firstChild.textContent = "Edit the recipes & export CSV ";
   demo.classList.add("interactive");
+
+  // Cards show a single arrangement, before the purchasing allowance.
+  const preview = demo.querySelector("#station-example");
+  if (!preview) return;
+  const designs = {
+    centerpiece: {
+      name: "Garden Rose Centerpiece",
+      vessel: '5″ low ceramic compote',
+      notes: "Start with eucalyptus, cluster the garden roses low and float the ranunculus 2″ above the rim.",
+      materials: lines(1, 1).slice(0, 4)
+    },
+    bouquet: {
+      name: "Blush Bridal Bouquet",
+      vessel: "Hand-tied · Ivory silk ribbon",
+      notes: "Strip stems below the binding point. Spiral evenly, secure with floral tape and leave 1½″ of trailing ribbon.",
+      materials: lines(1, 1).slice(4)
+    }
+  };
+  const buttons = preview.querySelectorAll("[data-design]");
+  function showDesign(key) {
+    const design = designs[key];
+    for (const button of buttons)
+      button.setAttribute("aria-pressed", String(button.dataset.design === key));
+    preview.querySelector("#card-name").textContent = design.name;
+    preview.querySelector("#card-vessel").textContent = design.vessel;
+    preview.querySelector("#card-notes").textContent = design.notes;
+    preview.querySelector("#card-lines").replaceChildren(...design.materials.map(line => {
+      const row = document.createElement("div");
+      const name = document.createElement("dt");
+      const quantity = document.createElement("dd");
+      name.textContent = line.name + " · " + line.color;
+      quantity.textContent = line.quantity;
+      row.append(name, quantity);
+      return row;
+    }));
+  }
+  for (const button of buttons)
+    button.addEventListener("click", () => showDesign(button.dataset.design));
+  showDesign("centerpiece");
+  preview.hidden = false;
 })();

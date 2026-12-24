@@ -89,3 +89,21 @@
   .run-sheet { padding:.9rem .75rem; }
 }
 @media print { .scan,.try-link,.stepper button,.download { display:none!important; } }
+
+/* Station card, shown only when a florist asks to see the Pro example. */
+#station-example { border-top:1px solid var(--border); margin-top:.85rem; font-size:.94rem; }
+#station-example summary { cursor:pointer; padding:.75rem 0; color:var(--forest); font-weight:650; }
+#station-example summary:focus-visible, .card-picker button:focus-visible { outline:3px solid var(--terracotta); outline-offset:2px; }
+.card-picker { display:flex; flex-wrap:wrap; margin:.8rem 0; gap:.4rem; }
+.card-picker button { flex:1; padding:0 .6rem; min-height:44px; font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--paper); color:var(--forest); border-radius:.55rem; }
+.card-picker button[aria-pressed="true"] { background:var(--sage); border-color:var(--forest); font-weight:650; }
+.station-sample { color:var(--forest-dark); padding:1rem; background:var(--ivory); border:1px solid var(--border); border-radius:.85rem; }
+.station-sample h3 { margin:.3rem 0; font:600 1.45rem/1.2 Georgia,serif; letter-spacing:-.025em; }
+.station-sample p { margin:0; line-height:1.45; }
+.station-sample .pull { font-size:.92rem; }
+.station-sample .pull div { gap:1rem; }
+.station-sample .pull dd { flex:none; }
+#card-notes { border-top:1px solid var(--border); padding-top:.7rem; }
+#station-example .button { gap:.5rem; margin-bottom:.5rem; }
+.pro-actions { margin-top:auto; display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; }
+.pro-actions a { display:inline-flex; align-items:center; gap:.3rem; min-height:44px; }
