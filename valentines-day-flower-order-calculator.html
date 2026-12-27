@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentine’s Day Flower Order Calculator for Florists (2027)</title>
+<meta name="description" content="Plan your 2027 Valentine’s Day flower order. Enter your designs and daily counts to get the stems to pull each day and wholesale packs to order. Free, no signup.">
+<link rel="canonical" href="https://giladr1979.github.io/petalpull/valentines-day-flower-order-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Gilad Ronen">
+<meta name="theme-color" content="#1f4a3a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PetalPull">
+<meta property="og:title" content="Valentine’s Day Flower Order Calculator for Florists (2027)">
+<meta property="og:description" content="Enter your holiday designs and daily counts. Get the stems to pull each day and the wholesale packs to order.">
+<meta property="og:url" content="https://giladr1979.github.io/petalpull/valentines-day-flower-order-calculator.html">
+<meta property="og:image" content="https://giladr1979.github.io/petalpull/assets/og-card.png">
+<meta property="og:image:alt" content="PetalPull floral recipe and stem pull sheet app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6790680340">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://giladr1979.github.io/petalpull/sitemap.xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="valentine-order.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://giladr1979.github.io/petalpull/#website","url":"https://giladr1979.github.io/petalpull/","name":"PetalPull","inLanguage":"en"},{"@type":"Article","@id":"https://giladr1979.github.io/petalpull/valentines-day-flower-order-calculator.html#page","url":"https://giladr1979.github.io/petalpull/valentines-day-flower-order-calculator.html","headline":"Valentine’s Day flower order calculator for florists","description":"Enter holiday designs and daily counts to get the stems to pull each day and the wholesale packs to order.","isPartOf":{"@id":"https://giladr1979.github.io/petalpull/#website"},"inLanguage":"en","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"Gilad Ronen"},"publisher":{"@type":"Organization","name":"PetalPull","url":"https://giladr1979.github.io/petalpull/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PetalPull","item":"https://giladr1979.github.io/petalpull/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://giladr1979.github.io/petalpull/guides.html"},{"@type":"ListItem","position":3,"name":"Valentine’s Day Order Calculator","item":"https://giladr1979.github.io/petalpull/valentines-day-flower-order-calculator.html"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="./" aria-label="PetalPull home">PetalPull</a><nav aria-label="Main navigation"><a href="stem-pull-sheet.html#batch-planner">Calculator</a><a href="floral-recipe-software.html">Compare</a><a href="guides.html">Guides</a><a href="support.html">Support</a><a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6790680340?pt=118863620&amp;ct=pp_vday_01&amp;mt=8">Get App</a></nav></header>
+<main id="main" class="document">
+  <p class="breadcrumb"><a href="./">PetalPull</a> / <a href="guides.html">Guides</a></p>
+  <h1>Valentine’s Day flower order calculator for florists</h1>
+  <p class="lead">Enter the designs you’ll sell and how many go out each day. You’ll get the stems to pull on Friday, Saturday and Sunday, and the packs to order from your wholesaler.</p>
+  <p class="quiet">By Gilad Ronen, PetalPull’s developer · December 27, 2026</p>
+
+  <section id="order-planner" aria-labelledby="planner-title">
+    <h2 id="planner-title">Plan your 2027 order</h2>
+    <p>The form starts with a made-up shop so you can see how it works. Replace the designs, counts, pack sizes and allowances with your own. Nothing is uploaded or saved, so print or download the order before you leave.</p>
+    <p id="order-status">The calculator needs JavaScript. The method and a worked example are below.</p>
+    <div class="order-output" id="order-results" hidden>
+      <h3>What to order</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Flower or supply</th><th scope="col">Stems or items needed</th><th scope="col">Packs to order</th><th scope="col">Spare</th></tr></thead><tbody id="order-totals"></tbody></table></div>
+      <h3>What to pull each day</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Flower or supply</th><th scope="col">Fri, Feb 12</th><th scope="col">Sat, Feb 13</th><th scope="col">Sun, Feb 14</th></tr></thead><tbody id="order-days"></tbody></table></div>
+      <h3>What to make each day</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Design</th><th scope="col">Fri, Feb 12</th><th scope="col">Sat, Feb 13</th><th scope="col">Sun, Feb 14</th></tr></thead><tbody id="order-menu"></tbody></table></div>
+      <div class="actions"><button id="order-print" class="button primary" type="button" disabled>Print the order</button><button id="order-csv" class="button secondary" type="button" disabled>Download CSV</button></div>
+    </div>
+    <form id="order-form" hidden novalidate>
+      <h3>1. Your holiday designs</h3>
+      <p class="quiet">Count arrangements by the day they leave the shop. Open a recipe to change the stems in one arrangement.</p>
+      <div id="order-designs"></div>
+      <button id="add-design" class="button secondary" type="button">Add a design</button>
+      <h3>2. Flowers and supplies</h3>
+      <p class="quiet">Pack size is the number of stems in a bunch or items in a case. Use the sizes on your wholesaler’s price list.</p>
+      <div id="order-materials"></div>
+      <button id="add-material" class="button secondary" type="button">Add a flower or supply</button>
+      <p class="order-bar"><span id="order-bar-text" role="status"></span><a href="#order-results">See the order</a></p>
+    </form>
+  </section>
+
+  <h2>Valentine’s Day 2027 is a Sunday</h2>
+  <p>Last year’s total may be the wrong starting point. In 2026 the holiday was a Saturday, and the year before it was a Friday. Florists’ Review says weekday Valentine’s Days <a href="https://floristsreview.com/valentines-day-planner/">typically sell around 10% more</a> than weekend ones. An FTD spokesperson told Supply Chain Dive that florists <a href="https://www.supplychaindive.com/news/flower-supply-chain-Valentines-Day/436140">need less inventory</a> when it lands on a weekend.</p>
+  <p>If you have records from 2021, the last time February 14 fell on a Sunday, use them for how sales split across the three days. It was a pandemic year, so the total may mislead you. Office deliveries will mostly need to go out by Friday.</p>
+  <p>Order soon. The same Supply Chain Dive report describes a Connecticut wholesaler that sends price lists the day after Christmas and passes its order to growers in mid-January. Ask yours for its cutoff.</p>
+
+  <h2>How the order is worked out</h2>
+  <p class="formula">Daily pull = round up(stems in one arrangement × arrangements that day × (1 + allowance ÷ 100))
+Packs = round up((total pull − stock) ÷ pack size)</p>
+  <p>Suppose you sell only dozens: 12 on Friday, 20 on Saturday and 10 on Sunday, with a 10% allowance for stems you can’t use.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Red roses for 42 dozen-rose arrangements</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Calculation</th><th scope="col">Roses to pull</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Friday</th><td>12 × 12 × 1.10 = 158.4</td><td>159</td></tr>
+        <tr><th scope="row">Saturday</th><td>12 × 20 × 1.10 = 264</td><td>264</td></tr>
+        <tr><th scope="row">Sunday</th><td>12 × 10 × 1.10 = 132</td><td>132</td></tr>
+        <tr><th scope="row">Total</th><td>23 bunches of 25 = 575</td><td>555</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The 10% is an example. Use what you threw away last year if you recorded it. When several designs share a flower, the calculator rounds up each design before adding them, so every station has enough.</p>
+
+  <h2>Before you send the order</h2>
+  <ul>
+    <li><strong>Shorten the menu.</strong> A New York shop owner told the Society of American Florists that she <a href="https://safnow.org/2024/01/10/valentines-day-prep-k-i-s-s-your-stress-goodbye/">offers about six Valentine’s options</a>. Fewer designs means fewer part-used bunches, which you can check in the Spare column.</li>
+    <li><strong>Count vases by size.</strong> A dozen and a half dozen rarely share one. Give each size its own line.</li>
+    <li><strong>Choose substitutes now.</strong> Decide what replaces each flower if it arrives short, and write it on the recipe.</li>
+    <li><strong>Make one sample of each design.</strong> Count what you used, then correct the recipe before you order.</li>
+  </ul>
+
+  <aside class="privacy-note">
+    <h2>Give every designer the recipe</h2>
+    <p>Florists’ Review advises giving everyone on the production line the recipe for each design. PetalPull is an iPhone app for that part of the job. Save each design with its photo, stem counts and notes, and it totals the stems for the day.</p>
+    <p>Three recipes and full pull sheets are free. Pro costs US$9.99 once, for unlimited recipes and a <a href="resources/garden-rose-card.pdf">5×7 card for each station</a>. The app doesn’t round to wholesale packs or import this page, so keep your printed order.</p>
+    <div class="actions">
+      <a class="button primary" href="https://apps.apple.com/app/apple-store/id6790680340?pt=118863620&amp;ct=pp_vday_01&amp;mt=8">Get PetalPull free for iPhone</a>
+      <a class="button secondary" href="stem-pull-sheet.html#batch-planner">Plan a wedding or other batch</a>
+    </div>
+  </aside>
+</main>
+<footer><span>© 2026 Gilad Ronen</span><nav aria-label="Footer navigation"><a href="./">Home</a><a href="stem-pull-sheet.html#batch-planner">Stem Calculator</a><a href="floral-recipe-software.html">Software Comparison</a><a href="guides.html">Guides</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav><a href="mailto:g_ronen@yahoo.com">Contact</a></footer>
+<div class="mobile-cta-bar" role="region" aria-label="Download PetalPull for iPhone"><div class="mobile-cta-copy"><strong>PetalPull for iPhone</strong><span>3 recipes free · Offline</span></div><a class="button primary" href="https://apps.apple.com/app/apple-store/id6790680340?pt=118863620&amp;ct=pp_vday_01&amp;mt=8">App Store</a></div>
+<script src="pull-math.js"></script>
+<script src="valentine-order.js"></script>
+</body>
+</html>

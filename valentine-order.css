@@ -1,0 +1,40 @@
+/* Valentine's Day order calculator */
+#order-planner { margin-top:2rem; scroll-margin-top:1rem; }
+.order-output { padding:1.5rem; background:var(--paper); border:1px solid var(--forest); border-radius:1.1rem; }
+.order-output h3, #order-form h3 { margin:0 0 .4rem; }
+#order-form h3 { margin-top:2rem; }
+.order-output .actions { margin-top:1rem; }
+.order-output table { font-variant-numeric:tabular-nums; }
+.order-output th, .order-output td { padding:.55rem .6rem; }
+.order-output td, .order-output thead th:not(:first-child) { text-align:right; }
+.order-output tbody th { font-weight:600; background:transparent; }
+#order-totals td:nth-child(3) { font-weight:700; color:var(--forest); white-space:nowrap; }
+#order-status { font-weight:600; }
+.order-output { scroll-margin-top:1rem; }
+.order-output.stale .table-wrap { opacity:.35; }
+.order-bar { position:sticky; bottom:1rem; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem 1rem; margin:1.5rem 0 0; padding:.6rem 1rem; background:var(--sage); border:1px solid var(--forest); border-radius:.8rem; font-weight:600; font-size:.95rem; }
+.order-bar a { display:inline-flex; align-items:center; min-height:44px; }
+@media (max-width:768px) { .order-bar { bottom:calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
+#order-designs > .batch-line > label { display:grid; gap:.35rem; font-weight:600; font-size:.86rem; color:var(--muted); }
+#order-designs > .batch-line > label input { max-width:none; }
+.batch-fields.days { margin-top:.9rem; }
+.batch-fields.pack { grid-template-columns:2fr 1fr 1fr 1fr; }
+#order-designs summary { min-height:44px; margin-top:.6rem; padding:.6rem 0; cursor:pointer; color:var(--forest); font-weight:600; }
+#order-designs .remove-line, #order-materials .remove-line { min-height:44px; }
+@media (max-width:600px) {
+  .batch-fields.days { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; }
+  .batch-fields.days input { padding-inline:.5rem; }
+  .batch-fields.pack { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; }
+  .batch-fields.pack label:first-child { grid-column:1/-1; }
+  .order-output { padding:1rem .8rem; }
+  .order-output table { font-size:.88rem; line-height:1.35; }
+  .order-output th, .order-output td { padding:.5rem .35rem; }
+}
+@media print {
+  .document > :not(#order-planner), #order-planner > :not(.order-output), .mobile-cta-bar { display:none !important; }
+  .order-output { border:0; padding:0; }
+  .order-output h3 { break-after:avoid; }
+  .order-output table { margin-block:.6rem 1rem; }
+  .order-output th, .order-output td { padding:.35rem .5rem; }
+  .order-output tr { break-inside:avoid; }
+}
